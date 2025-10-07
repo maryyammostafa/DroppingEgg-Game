@@ -1,0 +1,163 @@
+@use "abstracts" as *;
+
+body{
+    background: #e9ce5d;
+    background: -webkit-linear-gradient(to bottom,  #1e528e, #e9ce5d);
+    background: linear-gradient(to bottom, #1e528e, #e9ce5d);
+    color: #fff;
+    height: 100vh;
+    position: relative;
+}
+
+section{
+    height: 100vh;
+    touch-action: none;
+    nav{
+        background-color: rgb(108, 5, 160);
+        h5{
+            @include respond(350){
+                font-size: 15px;
+                margin-inline: 10px;
+            }
+            @include respond(650){
+                font-size: 20px;
+            }
+        }
+    }
+    .chickenContainer{
+        position: relative;
+        height: 60px;
+        &::before{
+            @include creatEle(100%,15px);
+            @include position($b: -100%, $l: 0);
+            background-color: #333;
+            @include respond(350){
+                bottom: -15%;
+            }
+            @include respond(650){
+                bottom: -35%;
+            }
+            @include respond(1050){
+                bottom: -50%;
+            }
+        }
+        .chicken{
+            width: 130px;
+            @include respond(350){
+                width: 70px;
+            }
+            @include respond(650){
+                width: 85px;
+            }
+            @include respond(1050){
+                width: 100px;
+            }
+            @include position($t: 0);
+            transform: translate(-50%);
+            &:nth-of-type(1){
+                left: 25%;
+            }
+            &:nth-of-type(2){
+                left: 50%;
+            }
+            &:nth-of-type(3){
+                left: 75%;
+            }
+            i{
+                @include position($t: 50%, $l: 45%);
+                transform: translate(-50%,-50%);
+                font-size: 25px;
+                @include respond(350){
+                    font-size: 20px;
+                }
+                @include respond(1050){
+                    font-size: 25px;
+                }
+            }
+            img{
+                position: relative;
+            }
+        }
+    }
+    .start{
+        width: 100%;
+        @include position($t: 50%);
+        transform: translateY(-50%);
+        background-color: rgb(0, 200, 0);
+        cursor: pointer;
+    }
+    .basket{
+        width: 180px;
+        @include position($b: 25%);
+        @include respond(350){
+            width: 110px;
+            bottom: 12%;
+        }
+        @include respond(650){
+            width: 130px;
+        }
+        @include respond(850){
+            bottom: 18%;
+        }
+        @include respond(1050){
+            bottom: 22%;
+        }
+        @include respond(1250){
+            width: 150px;
+            bottom: 25%;
+        }
+        h5{
+            @include position($b: -15%, $l: 50%);
+            transform: translate(-50%,-50%);
+            @include respond(350){
+                bottom: -40%;
+            }
+            @include respond(650){
+                bottom: -30%;
+            }
+            @include respond(1250){
+                bottom: -25%;
+            }
+        }
+    }
+    .brokenEgg{
+        @include position($b: 15%, $l: 0, $z: 2);
+        width: 100%;
+        @include respond(350){
+            bottom: 5%;
+        }
+        @include respond(850){
+            bottom: 10%;
+        }
+        @include respond(1050){
+            bottom: 13%;
+        }
+        @include respond(1250){
+            bottom: 15%;
+        }
+        .broken{
+            display: none;
+            width: 70px;
+            @include position($b: 0);
+            transform: translate(-50%);
+            @include respond(350){
+                width: 60px;
+            }
+            @include respond(350){
+                width: 70px;
+            }
+            &:nth-of-type(1){
+                left: 25%;
+            }
+            &:nth-of-type(2){
+                left: 50%;
+            }
+            &:nth-of-type(3){
+                left: 75%;
+            }
+        }
+    }
+    footer{
+        @include position($b: 0);
+    }
+}
